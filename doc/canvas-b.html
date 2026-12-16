@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<!-- ══ After finishing this file, the only next step is to execute this command ═══════════════
+     python3 /runtime/skills/dola-ui-design/scripts/ui.py review --run /home/user/Dola/chats/38418776886859793/lexia-premium/run.json
+
+     It is**a command to execute**, not “go take a look yourself」.
+     One command does it all: start the server → capture full-page screenshots and screenshots of each state → run the gate → write the visual inspection receipt.
+     Do not do this yourself open_url_in_browser, Do not do this yourself take_screenshot, 
+     Do not do this yourself python3 -m http.server —— Even completing that route will not give you the gate results, 
+     much less the delivery parameters; in the end, you will have neither doc nor a card.
+     ══════════════════════════════════════════════════════════════ -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEXIA AI Paraguay · Maqueta premium del motor jurídico</title>
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   A narrow-column layout canvas inside a Lark document. What matters on this side is**layout**, not imagery.
+   What goes in each space, how many columns, what is larger or smaller, and what is seen first —— That is everything this covers.
+
+   Three physical constraints (all learned from real incidents; do not test the limits): 
+   1. Must be a complete HTML document. Lark will render a fragment as a fragment.
+   2. Structural tag literals must not appear in comments or styles. Once, a comment containing body a literal, 
+      caused the consumer to extract from that point 143KB CSS and print it as body content.
+   3. Single block <= 512KB.All images must use base64 embedding —— External links and local paths both become broken images in Lark.
+
+   Two geometric constraints: 
+   · **Do not write breakpoints**.Lark block widths range between 560–1145px (with the sidebar expanded 698, being the most typical 820), 
+     Hardcoded breakpoints will inevitably break at some width. Use clamp to make spacing follow the block width.
+   · **For grids, do not use auto-fit**.Its column count varies with width and will inevitably produce, at some width,
+     3+1 / 5+1 an orphan row. The column count is determined by**the number of items**; write it in the tag's --cols (see below).
+   ══════════════════════════════════════════════════════════════════ */
+
+*{box-sizing:border-box;margin:0;padding:0}
+.cv{
+  /* ══ Personality layer: these 7 values determine “who this document is」.They have no defaults; you must define them. ══
+     Why leave them blank: once a skeleton ships with a complete personality (white paper + system sans-serif + monospaced numbering +
+     2px ink lines + 3px rounded corners), after filling in the blanks in canvases for two completely different projects, 
+     **13 of the visual roles, there will be 7 that are byte-for-byte identical** —— You can tell at a glance that they use the same template.
+     The easier a skeleton is to use, the more easily it becomes a template —— So personality must be left blank to force you to make decisions.
+
+     How to decide: read style.json its six-dimensional signature and translate it into these values.
+       ground=paper → Slightly yellow paper / Off-white / Kraft paper       ground=dark → Light text on a dark background
+       typeVoice=serif-editorial → Serif + Double-line dividers + Zero corner radius
+       typeVoice=rounded-friendly → Rounded typeface + Large corner radii + Soft shadows
+     Three versions gold These are three completed samples you may look at, **You must not copy them**: 
+       PULSE   White paper / Near-black / Signal orange-red / Heavy condensed sans serif / Single ink rule / Square corners
+       QQ      Slightly yellow archival paper / Deep indigo / Song typeface / Double rules / Zero corner radius
+       Ride or Not   Sand / Warm brown / Rounded typeface / No divider lines / Large corner radii
+     Any pair of them shares at most 5 roles. Your version should also share no more than 5. */
+  --bg:#F4F7FA;          /* Paper */
+  --ink:#14253A;           /* Ink */
+  --sub:#5B7187;         /* Grayscale */
+  --line:#D5DEE7;     /* Hairline */
+  --soft:#E9EFF4;         /* Light background block */
+  /* Primary color for this document: match the finished product's accent color so the document feels like part of the same project.
+     --acc    For color blocks, bands, and divider lines (saturation is allowed)
+     --accink For**text** (it must be darkened)—— These are two different roles.
+     Known failure condition: using brand blue directly for small text gives only 1.87:1, The entire line becomes unreadable, 
+     while to the naked eye it only looks"a little pale".Wherever color: the accent color is used, use --accink. */
+  --acc:#A97E38; --acc2:#A97E3826; --accink:#6E501F;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
+  width:100%; max-width:900px; margin:0 auto;
+  /* Reading margins: text must not sit against the block edges. Lark block width 560–1145 varies, so use clamp to adapt accordingly.
+     The top color band must span the full width, so it uses negative margin to extend outward (see .topbar). */
+  --gut:clamp(24px,4.6vw,56px);
+  background:var(--bg); color:var(--ink);
+  font-family:Plus Jakarta Sans;
+  /* Scale also conveys personality: when two drafts “look the same」, it is usually because these properties match, rather than their colors. */
+  font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  padding:0 var(--gut) 48px;
+}
+.cv img{display:block;max-width:100%;height:auto}
+
+/* ── Page header: a thin strip in the primary color + an eyebrow label with wide letter spacing. These two lines establish the identity of the entire document ── */
+.topbar{height:5px;background:var(--acc);margin:0 calc(var(--gut) * -1) 26px}
+.runhead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font:600 11px/1.6 var(--mono);letter-spacing:.22em;color:var(--sub);
+  padding-bottom:12px;border-bottom:1px solid var(--line)}
+
+/* ── Section heading: 2px Ink rule + Oversized number + Title + One line of gray subtitle text ──
+   These four elements establish the rhythm of the entire document. Do not replace them with cards and shadows. */
+.sec{padding-top:56px}
+.sec-top{border-top:1px solid;padding-top:20px;
+  display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline}
+.sn{font:Source Serif 4;color:var(--accink)}
+.sec-top h2{font-size:26px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.sec-top p{grid-column:2;font-size:14px;color:var(--sub);margin-top:6px}
+
+.lede{font-size:17px;line-height:2;margin-top:24px;max-width:42em}
+.lede em{font-style:normal;background:linear-gradient(transparent 62%,var(--acc2) 62%);padding:0 2px;font-weight:600}
+.body{font-size:15.5px;line-height:1.95;margin-top:20px;max-width:42em;color:#2B2F38}
+
+/* ── Full-width layout evidence: for tall images of the finished product ────────────────────────────
+   The screenshot must sit within a**field**: the field has a background color, and the image has large corner radii and one soft drop shadow.
+   Simply spanning the full width + 1px with a thin border looks like"an image pasted in", Adding a field and a drop shadow makes it look like"a piece of work".
+   The reference drafts share the same mechanism: a light-colored field + Rounded corners + A large drop shadow, with the field visible around all four sides of the image. */
+.plate{margin-top:26px;padding:clamp(20px,3.4%,40px);
+  background:linear-gradient(160deg,var(--soft),var(--bg));
+  border-radius:14px}
+.plate img{width:100%;border:0;border-radius:14px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.06),0 24px 48px -18px rgba(0,0,0,.28)}
+.plate .cap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font:600 11px/1.6 var(--mono);letter-spacing:.16em;color:var(--sub);margin-top:10px}
+
+/* ── The number of columns must divide the item count evenly; otherwise there will be"an orphan row" (3+1 / 5+1), and the entire layout immediately looks cluttered ──
+   This single change makes the biggest visual improvement: if the layout looks"cluttered", this is usually why.
+
+   Why you cannot use auto-fit: Its column count**varies with the width**, while Lark block width jumps between 560–1145 values.
+   Measured on the same canvas: a four-cell grid 4 items at 820/1145 are all arranged as 3+1; Six key screens at 698 are arranged as 4+2, 
+   at 820 are arranged as 5+1.Any min-width value will produce a column count that does not divide the item count evenly at some width.
+
+   Therefore, the column count is determined by**the item count**and specified on the tag: 
+     <div class="screens" style="--cols:3">   6 items → 3×2
+     <div class="screens" style="--cols:5">   10 items → 5×2
+   The gate checks this (orphan-row is BLOCK), and also checks whether your declared --cols actually takes effect. */
+.quad,.screens,.gain,.duo{display:grid;
+  grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))}
+
+/* ── Key-screen grid: for phone screenshots ── */
+.screens{--cols:3;gap:18px 14px;margin-top:24px}
+.screens figure{margin:0}
+.screens img{width:100%;border-radius:14px;border:1px solid var(--line)}
+.screens figcaption{margin-top:8px;font-size:12px;line-height:1.6;color:var(--sub)}
+.screens figcaption b{display:block;color:var(--ink);font-size:12.5px}
+
+/* ── Place a phone in the document: .device / .device-row ────────────────────
+   Requirement: mobile pages must look good when placed in the document, and images must not be blurry.
+
+   The reference drafts use exactly the same mechanism: 
+     The phone body's width occupies this proportion of the container  15% – 26% (The three images are approximately 24% / 17% / 19%)
+     Leave on each side            30%+ of the field
+     The field**contains content**    Light gray gradient ／ Decorative objects (suitcase · camera · cloud · plants)／ Full-bleed artwork
+     Phone body                Rounded corners + Inner stroke + Drop shadow
+   —— It looks like “a phone」, rather than “a portrait image」.
+
+   When there is only .plate (full-width) and a grid of bare images, 
+   a 600×2464 tall phone image will be stretched using .plate to fill 795px the content area.
+   **"Blurriness"and"disproportion"are two sides of the same issue**: Since it must fill 795px it has to fit into 512KB, 
+   the pixel width can only be cut to 400.**Shrink the phone to 22%, and it needs only this fraction of the original pixels 1/14.**
+   For image output, directly use: python3 scripts/pack_img.py <Screenshot> --slot device
+
+   Field (--stage)Choose one of three, based on style.json of ground to decide; do not use gray gradients for all of them: 
+     linear-gradient(…)          The most restrained option, suitable for utility products
+     var(--soft)                 Paper texture / Bright field
+     url(data:image/jpeg;base64,…) center/cover   Full-bleed artwork, suitable for drafts with a world of their own */
+/* `.ui-stage` is the prefix used for script-generated snippets, and is `.device` exactly equivalent ——
+   The snippet includes a copy of the same styles, so it also works when pasted into a handwritten canvas; the same names have the same meanings in both, 
+   Mixing them in the same canvas will not produce two different appearances. */
+.device,.device-row,.ui-stage{
+  --stage:linear-gradient(160deg,var(--soft),var(--bg));
+  --phone:22%;                  /* Phone body as a proportion of container width —— Measured from the reference drafts 15–26% */
+  margin-top:26px;padding:clamp(28px,5%,56px) 0;
+  background:var(--stage);border-radius:14px;
+  display:flex;align-items:flex-start;justify-content:center;gap:4%;
+}
+.device figure,.device-row figure,.ui-stage figure{
+  margin:0;width:var(--phone);flex:none}
+.device img,.device-row img,.ui-stage img{
+  width:100%;display:block;border-radius:12px;
+  /* Phone body: use an inner stroke as the border, and a drop shadow to give it weight within the field. Do not use a thick border to imitate a phone body. */
+  box-shadow:0 0 0 1.5px rgba(0,0,0,.14),0 18px 34px -14px rgba(0,0,0,.34);
+}
+/* Stagger multiple phones: raise the middle one. In one field 2–3 phones, **For more than that, use another field**, 
+   Do not squeeze them into one row or revert to a grid of bare images without phone bodies. */
+.device-row>figure:nth-child(2),.ui-stage-row>figure:nth-child(2){
+  transform:translateY(-7%)}
+.device-cap{margin-top:14px;font-size:13px;line-height:1.8;color:var(--sub)}
+.device-cap b{display:block;color:var(--ink);font-size:14px;margin-bottom:3px}
+
+/* ── Labels on the left, body text on the right: use this to explain design decisions; it is clearer than a pile of cards ── */
+.dl .r{display:grid;grid-template-columns:minmax(88px,110px) 1fr;gap:14px 20px;
+  padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.dl .r:last-child{border-bottom:1px solid var(--line)}
+.dl dt{font:600 11px/1.7 var(--mono);letter-spacing:.14em;color:var(--accink)}
+.dl dd{font-size:14.5px;line-height:1.8}
+
+/* ── Four-cell grid: color palette / Type scale / Corner radii / Grid. The design language section must show the finished product's values ──
+   **Must include data-spec**: The values should be visible here, rather than read out in the body text.
+   When it includes data-spec, `check.py --doc-voice` the tone criterion will skip it. */
+.quad{--cols:2;gap:0 38px;margin-top:26px;border-top:1px solid var(--line)}
+.quad>div{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
+.quad h4{font:600 11px/1.7 var(--mono);letter-spacing:.18em;color:var(--sub);margin-bottom:14px}
+.sw{display:flex;align-items:center;gap:12px;padding:7px 0}
+.sw i{width:26px;height:26px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sw code{margin-left:auto;font:400 11.5px var(--mono);color:var(--sub)}
+/* A type-scale example broken into"Aa num / ber"on two lines makes it look broken —— Example elements must never wrap */
+.ts{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:5px 0}
+.ts b{white-space:nowrap;font-weight:600}
+.ts small{font-size:12px;color:var(--sub)}
+
+/* Insight: a highlighted assessment */
+.insight{margin-top:28px;padding:26px 28px;background:var(--soft);
+  border-left:3px solid var(--acc)}
+.insight .k{font:600 11px/1.7 var(--mono);letter-spacing:.2em;color:var(--accink);
+  display:block;margin-bottom:10px}
+.insight p{font-size:19px;line-height:1.72;font-weight:600;letter-spacing:-.005em}
+
+/* Design statement: the largest sentence in the entire document */
+.claim{margin-top:32px;padding:38px 0 32px;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);text-align:center}
+.claim q{quotes:none;display:block;font-size:clamp(30px,4.4vw,44px);font-weight:800;
+  line-height:1.26;letter-spacing:-.02em}
+.claim q em{font-style:normal;color:var(--accink)}
+.claim .why{margin-top:20px;font-size:14.5px;color:var(--sub);line-height:1.9;
+  max-width:34em;margin-inline:auto}
+
+/* Benefits: three columns */
+.gain{--cols:3;gap:0 34px;margin-top:28px;border-top:1px solid var(--line)}
+.gain>div{padding:26px 20px 26px 0;border-bottom:1px solid var(--line)}
+.gain h4{font-size:17px;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+.gain p{font-size:14.5px;line-height:1.92;color:#2B2F38}
+
+/* Next steps */
+.next{margin-top:26px}
+.next div{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;
+  padding:17px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.88}
+.next div:last-child{border-bottom:1px solid var(--line)}
+.next b{font:600 11px/1.7 var(--mono);letter-spacing:.14em;color:var(--accink)}
+/* Two images */
+.duo{--cols:2;gap:22px 24px;margin-top:28px;align-items:start}
+.duo figure{margin:0}
+.duo img{border:1px solid var(--line);border-radius:14px}
+.duo figcaption{font-size:13px;color:var(--sub);margin-top:10px;line-height:1.8}
+.duo figcaption b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+
+/* ── Comparison table: three columns, “Problem / Why / How to solve it” are far more powerful than a paragraph of prose ── */
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;
+  border-bottom:1px solid var(--line);line-height:1.72}
+th{font:600 11px/1.7 var(--mono);letter-spacing:.14em;color:var(--sub);
+  border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td:first-child{font-weight:600;white-space:nowrap;color:var(--accink)}
+
+.note{margin-top:26px;padding:20px 22px;background:var(--soft);
+  border-left:3px solid var(--acc);font-size:14px;line-height:1.85}
+.foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);
+  font:400 11px/1.8 var(--mono);letter-spacing:.1em;color:var(--sub);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="cv">
+  <div class="topbar"></div>
+  <div class="runhead"><span>LEXIA AI Paraguay · Maqueta premium del motor jurídico</span><span>PART 02</span></div>
+
+  <!-- ══ Seven sections for the service provider's report. The reader is the client, not QA. ══
+       The body text must not contain px / hex / Selectors / Assertions / Gates / Acceptance / Boundaries / State enumeration.
+       Values should be**seen** (below 04 in the four-panel grid), should not be**read** (in sentences).
+       How to transition between the two parts: 01–04 one block, 05–07 one block. -->
+
+  <section class="sec">
+    <div class="sec-top"><div class="sn">01</div><h2>Alcance y escenarios de uso</h2></div>
+    <p class="lede">Dos públicos conviven en la pantalla: el <em>abogado o despacho</em> que consulta, redacta y sigue plazos, y el <em>visitante institucional</em> que evalúa la credibilidad del servicio antes de contactar.</p>
+    <p class="body">El recorrido muestra primero la promesa y las fuentes, luego el entorno de trabajo, las consultas de ejemplo con filtro por materia y el proceso completo de contraste. El modo claro y el modo oscuro permiten mantener legibilidad en despachos diurnos y sesiones de trabajo nocturnas.</p>
+  </section>
+
+  <section class="sec">
+    <div class="sec-top"><div class="sn">02</div><h2>Principios de interacción</h2></div>
+    <div class="insight"><span class="k">INSIGHT</span>
+      <p>Toda acción visible responde a una necesidad real: el buscador filtra herramientas, los filtros ocultan y muestran consultas, y cada botón de demostración confirma su estado con un aviso breve.</p></div>
+    <p class="body">No se simulan pantallas vacías: cada estado tiene contenido demostrativo y cada control mantiene un área de pulsación cómoda. Los movimientos son breves y se desactivan cuando el sistema pide reducción de movimiento.</p>
+    <table>
+      <thead><tr><th>Control</th><th>Comportamiento en la maqueta</th></tr></thead>
+      <tbody>
+        <tr><td>Buscador de herramientas</td><td>Filtra las seis tarjetas por palabra clave y muestra aviso si no hay resultados.</td></tr>
+        <tr><td>Filtros de materia</td><td>Alternan entre todas las consultas y cada materia jurídica.</td></tr>
+        <tr><td>Modo claro / oscuro</td><td>Alterna la paleta y recuerda la elección del visitante.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec">
+    <div class="sec-top"><div class="sn">03</div><h2>Principios de la solución</h2></div>
+    <div class="claim">
+      <q>Primero la fuente, luego la respuesta;<em> antes del escrito, el estado de la cita.</em></q>
+      <p class="why">Orden de trabajo que recorre toda la pantalla: credibilidad en la apertura, herramientas concentradas, evidencia fotográfica, verificación por estados y cierre con contacto claro. Sirve como criterio al priorizar nuevas secciones.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-top"><div class="sn">04</div><h2>Mecánica de estados y contenido</h2></div>
+    <dl class="dl">
+      <div class="r"><dt>Estados</dt><dd>Verificado en verde sobrio, pendiente en ámbar discreto; el color no sustituye el texto de la etiqueta.</dd></div>
+      <div class="r"><dt>Contenido</dt><dd>Cifras y contactos marcados como demostración; las citas ilustran la estructura sin afirmar derecho vigente.</dd></div>
+      <div class="r"><dt>Imágenes</dt><dd>Fotografía real en franjas de apertura, corpus y cierre; las tarjetas menores mantienen proporciones homogéneas.</dd></div>
+      <div class="r"><dt>Adaptación</dt><dd>La rejilla colapsa a una columna en pantallas angostas y los controles conservan área de toque amplia.</dd></div>
+    </dl>
+    <div class="quad" data-spec>
+      <div>
+        <h4>Estados funcionales</h4>
+        <div class="sw"><i style="background:#1E7A4E"></i><span>Verificada</span><code>OK</code></div>
+        <div class="sw"><i style="background:#96690F"></i><span>Pendiente</span><code>REV</code></div>
+        <div class="sw"><i style="background:#0C2138"></i><span>Sección de trabajo</span><code>NAVY</code></div>
+      </div>
+      <div>
+        <h4>Controles</h4>
+        <div class="ts"><b>Píldora</b><small>filtro activo</small></div>
+        <div class="ts"><b>Campo 10 px</b><small>buscador</small></div>
+        <div class="ts"><b>Tarjeta 14 px</b><small>contenido</small></div>
+      </div>
+      <div>
+        <h4>Imágenes</h4>
+        <div class="sw"><i style="background:#31465E"></i><span>Hero panorámico</span><code>16:9</code></div>
+        <div class="sw"><i style="background:#8A7150"></i><span>Detalle arquitectónico</span><code>4:3</code></div>
+        <div class="sw"><i style="background:#22364E"></i><span>Riel horizontal</span><code>4:3</code></div>
+      </div>
+      <div>
+        <h4>Rendimiento</h4>
+        <div class="ts"><b>Sin emojis</b><small>íconos SVG de línea</small></div>
+        <div class="ts"><b>Imágenes locales</b><small>reproducibles sin red</small></div>
+        <div class="ts"><b>Movimiento</b><small>reducible</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <!-- Adapt this section's title to this draft's flow; do not copy it verbatim.
+     The cycling version says “How he will complete this ride」——which sounds more natural than “Key screens”. -->
+    <div class="sec-top"><div class="sn">05</div><h2>Estados y pantallas revisadas</h2></div>
+    <!-- Choose image slots according to**the source image's shape**rather than aesthetic preferences: 
+         .plate       Landscape images: wide-screen, long images / Official website / Dashboard layout evidence (full-width, with a scene and drop shadow)
+         .device      Center a single phone within a scene (portrait image, device body occupies 28%)
+         .device-row  2–3 devices staggered horizontally (device bodies occupy 26% / 22%), **4 devices or more, move to the next scene**
+
+         A landscape image placed in a phone-body slot → renders at a width of only 227px, one 1440 wide official website squeezed into a phone.
+         A portrait image placed in .plate → Filling the full width requires stretching the pixels, and stretching pixels makes the image blurry, 
+         device-scale will flag it; that is not"the image being too small", it is**the wrong image slot being selected**.
+
+         Do not display phones bare. Include a scene (background color), include a device body (rounded corners + inner stroke + drop shadow), 
+         The device body occupies the container 15–28%, Leave on each side 30%+ of scene space —— This makes it look like “a phone」, 
+         rather than “a portrait image」.Stacking full-width portrait images one after another is the most common mistake in this section. -->
+    <!-- ↓↓ This section**does not require you to insert images**.`ui.py ship` will use freshly captured screenshots of the finished pages on actual devices, 
+         compress them and convert them to data URI, arrange the layout according to the number of devices (1 device centered / 2–3 devices staggered horizontally /
+         For more, split them into several scenes), **Replace all content between these two markers in place**.
+         The inserted snippet includes its own styles, so it looks the same on any canvas.
+
+         You only need to do one thing: **Take figcaption and replace it with your own words**.
+         If you do not replace it placeholder the gate will flag it —— The sentence provided by the script is a placeholder, not copy.
+
+         Why insertion is automated: between taking a screenshot and"placing it into doc"are image generation, compression, conversion to base64, 
+         and writing tags—four steps, **Something four steps away will not happen on its own**; Printing a snippet for someone to paste still leaves one step.
+
+         Do not delete the markers. If deleted ship will fall back to finding the image-slot container, replace the entire container, and restore the markers. -->
+    <!-- KEY-SCREENS-START -->
+    <div class="plate">
+      <div class="cap"><b>Estados funcionales</b>Buscador activo, filtro por materia y aviso de demostración al pulsar una consulta.</div></div>
+    <!-- KEY-SCREENS-END -->
+  </section>
+
+  <section class="sec">
+    <div class="sec-top"><div class="sn">06</div><h2>Beneficios de la solución</h2></div>
+    <div class="gain">
+      <div><h4>Accesible y sereno</h4><p>Contraste verificado, texto de 16 puntos, navegación por anclas y movimiento desactivable: una interfaz usable en largas sesiones de trabajo.</p></div>
+      <div><h4>Fácil de mantener</h4><p>El CSS organiza paleta, tipografía, secciones y componentes en bloques claros; sustituir imágenes o textos no requiere reestructurar la página.</p></div>
+      <div><h4>Lista para crecer</h4><p>La arquitectura deja espacio para expandir herramientas, materias y fuentes oficiales manteniendo el ritmo editorial entre secciones claras y oscuras.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-top"><div class="sn">07</div><h2>Próximos pasos</h2></div>
+    <div class="next">
+      <div><b>01</b><span>Realizar una prueba con tres consultas reales del despacho para validar redacción, orden de fuentes y tiempos de respuesta.</span></div>
+      <div><b>02</b><span>Ajustar imágenes y textos a la identidad final de la marca y definir la política de aviso legal y descargo de orientación.</span></div>
+      <div><b>03</b><span>Publicar la página base y medir las secciones que generan contacto antes de incorporar el siguiente grupo de herramientas.</span></div>
+    </div>
+  </section>
+
+  <div class="foot"><span>LEXIA AI Paraguay · Maqueta premium del motor jurídico</span><span>2026-12-16</span></div>
+</div>
+</body>
+</html>

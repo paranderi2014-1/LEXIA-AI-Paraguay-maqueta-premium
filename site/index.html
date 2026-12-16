@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es-PY" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="LEXIA AI Paraguay · Motor especializado en derecho paraguayo: consultas en lenguaje natural, contraste con fuentes oficiales y trazabilidad de citas. Maqueta premium de demostración.">
+<title>LEXIA AI Paraguay · Motor jurídico premium</title>
+<script>
+try{if(localStorage.getItem('lexia-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230C2138'/%3E%3Cpath d='M16 7v15M10 22h12M16 9l-6 2 6-2 6 2M10.5 11.5l-2.5 6h5zM21.5 11.5l-2.5 6h5z' stroke='%23B08742' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   LEXIA AI Paraguay · maqueta premium del motor jurídico
+   Mundo visual: arquitectura judicial real + tipografía editorial
+   Paleta: azul marino institucional (mundo) · brasa sobria (acento)
+   Radios: imágenes 3px · tarjetas 14px · controles 10px · botones píldora
+   ============================================================ */
+:root{
+  --canvas:#E9EFF4; --panel:#F6F9FB; --panel-2:#FFFFFF;
+  --ink:#14253A; --ink-soft:#3E536B; --muted:#5B7187; --faint:#8499AC;
+  --line:rgba(18,42,74,.14); --line-strong:rgba(18,42,74,.28);
+  --world:#0C2138; --world-2:#123052; --world-3:#0A1A2E;
+  --on-dark:#E9F0F7; --muted-on-dark:#A9BED2;
+  --gold:#A97E38; --gold-2:#D9B878; --gold-deep:#86632A;
+  --ok:#1E7A4E; --ok-bg:rgba(30,122,78,.12); --ok-line:rgba(30,122,78,.35);
+  --pend:#96690F; --pend-bg:rgba(150,105,15,.13); --pend-line:rgba(150,105,15,.38);
+  --r-card:14px; --r-ctl:10px; --r-img:3px;
+  --shadow-card:0 1px 2px rgba(13,35,64,.05),0 10px 24px -8px rgba(13,35,64,.12),0 30px 60px -28px rgba(13,35,64,.18);
+  --shadow-pop:0 14px 34px -12px rgba(13,35,64,.28);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --gut:clamp(20px,3.6vw,64px);
+}
+html[data-theme="dark"]{
+  --canvas:#0A1828; --panel:#10243C; --panel-2:#152D49;
+  --ink:#E7EEF6; --ink-soft:#C6D6E6; --muted:#9DB4C9; --faint:#7189A3;
+  --line:rgba(180,205,230,.15); --line-strong:rgba(180,205,230,.30);
+  --shadow-card:0 1px 2px rgba(0,0,0,.28),0 12px 28px -10px rgba(0,0,0,.38);
+  --shadow-pop:0 18px 40px -14px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--ink);
+  background:var(--canvas);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background-color .35s var(--ease),color .35s var(--ease);
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button,a{min-height:24px}
+:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px;border-radius:6px}
+.wrap{padding-inline:var(--gut)}
+.ic{width:20px;height:20px;flex:none}
+.ic-sm{width:15px;height:15px}
+
+/* ---------- Barra superior ---------- */
+header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(10,26,46,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(217,184,120,.16);
+}
+.nav{max-width:1280px;margin:0 auto;padding:12px var(--gut);display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.seal{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#1A3E68,#0C2138);border:1px solid rgba(217,184,120,.45);display:grid;place-items:center;color:var(--gold-2)}
+.brand b{display:block;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.4px;color:#F1E9D6;line-height:1.1}
+.brand small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted-on-dark)}
+.nav-links{margin-left:auto;display:flex;gap:22px;align-items:center}
+.nav-links a{font-size:13.5px;font-weight:600;color:#CDD9E6;padding:6px 2px}
+.nav-links a:hover{color:var(--gold-2)}
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(217,184,120,.35);background:rgba(255,255,255,.06);color:#E7EEF6;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600}
+.theme-toggle:hover{background:rgba(255,255,255,.12)}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:12px 22px;font-size:14px;font-weight:700;transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .16s var(--ease);min-height:44px}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(145deg,var(--gold-2),var(--gold));color:#241A08;box-shadow:0 12px 26px -10px rgba(169,126,56,.65)}
+.btn-gold:hover{box-shadow:0 16px 32px -10px rgba(169,126,56,.75)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#F1E9D6;border:1px solid rgba(241,233,214,.34)}
+.btn-ghost:hover{background:rgba(255,255,255,.15)}
+.btn-nav{padding:9px 18px;font-size:13px}
+
+/* ---------- Hero (full-bleed, trabajo 1: apertura) ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:var(--world)}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center 42%;animation:heroZoom 2.6s var(--ease) both}
+@keyframes heroZoom{from{transform:scale(1.12);opacity:.35}to{transform:scale(1);opacity:1}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(9,22,40,.62) 0%,rgba(9,22,40,.34) 34%,rgba(9,22,40,.62) 72%,rgba(8,18,32,.92) 100%),
+             linear-gradient(100deg,rgba(9,22,40,.88) 0%,rgba(12,33,56,.58) 48%,rgba(12,33,56,.16) 100%),
+             linear-gradient(0deg,rgba(9,22,40,.14),rgba(9,22,40,.14))}
+.hero-inner{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:var(--gut);height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vh,84px);color:var(--on-dark)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);background:rgba(255,255,255,.07);border:1px solid rgba(217,184,120,.4);padding:8px 15px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.55rem,5.6vw,5.1rem);line-height:1.04;letter-spacing:.2px;max-width:15ch;margin-bottom:18px}
+.hero h1 em{font-style:italic;font-weight:600;color:var(--gold-2)}
+.hero .lead{font-size:clamp(15px,1.6vw,18px);font-weight:600;color:#E4ECF4;max-width:58ch;margin-bottom:10px}
+.hero .desc{font-size:14px;color:var(--muted-on-dark);max-width:62ch;margin-bottom:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-bottom:34px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(22px,4vw,56px);border-top:1px solid rgba(217,184,120,.28);padding-top:22px}
+.hstat b{display:block;font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);font-weight:600;color:var(--gold-2);line-height:1.1}
+.hstat span{font-size:12.5px;color:var(--muted-on-dark)}
+
+/* ---------- Banda de fuentes ---------- */
+.sources-band{background:var(--world-3);color:var(--on-dark);border-bottom:1px solid rgba(217,184,120,.16)}
+.sources-inner{max-width:1280px;margin:0 auto;padding:26px var(--gut);display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.sources-inner .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.src-chip{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#D7E2EC;background:rgba(255,255,255,.05);border:1px solid rgba(180,205,230,.22);border-radius:999px;padding:8px 15px}
+.src-chip .ic{width:16px;height:16px;color:var(--gold-2)}
+
+/* ---------- Secciones genéricas ---------- */
+section{position:relative}
+.sec{padding-block:clamp(56px,9vh,96px)}
+.sec-head{max-width:1280px;margin:0 auto 30px;padding-inline:var(--gut);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.sec-kicker{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:10px}
+html[data-theme="dark"] .sec-kicker{color:var(--gold-2)}
+.sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.85rem,3vw,2.85rem);line-height:1.12;max-width:22ch}
+.sec-head .hint{font-size:13px;color:var(--muted);max-width:38ch}
+.rule{height:1px;background:var(--line);width:100%}
+
+/* ---------- Propuesta (tesis) ---------- */
+.thesis{background:var(--canvas)}
+.thesis-grid{max-width:1280px;margin:0 auto;padding-inline:var(--gut);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,4vw,64px);align-items:center}
+.thesis-copy h2{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.14;margin-bottom:18px}
+.thesis-copy p{color:var(--ink-soft);font-size:15.5px;max-width:56ch;margin-bottom:14px}
+.thesis-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.tstat{border-top:2px solid var(--world);padding-top:14px}
+html[data-theme="dark"] .tstat{border-top-color:var(--gold-2)}
+.tstat b{display:block;font-family:var(--serif);font-size:clamp(22px,2.2vw,30px);font-weight:700;line-height:1.05;margin-bottom:6px}
+.tstat span{font-size:12.5px;color:var(--muted)}
+.thesis-photo{position:relative;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow-card)}
+.thesis-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover}
+.thesis-photo figcaption{position:absolute;left:14px;bottom:12px;right:14px;color:#EFF4F9;font-size:12.5px;background:linear-gradient(0deg,rgba(8,20,36,.8),transparent);padding:26px 12px 0}
+.thesis-photo b{display:block;font-family:var(--serif);font-size:16px;font-weight:600}
+
+/* ---------- Plataforma (sistema) ---------- */
+.platform{background:var(--panel)}
+.platform-grid{max-width:1280px;margin:0 auto;padding-inline:var(--gut);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,3vw,44px);align-items:start}
+.search-card{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-card);padding:22px;box-shadow:var(--shadow-card);position:sticky;top:88px}
+.search-card label{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.search-box{display:flex;align-items:center;gap:10px;border:1px solid var(--line-strong);background:var(--canvas);border-radius:var(--r-ctl);padding:11px 14px}
+html[data-theme="dark"] .search-box{background:var(--panel)}
+.search-box .ic{color:var(--muted)}
+.search-box input{flex:1;border:0;background:transparent;font:inherit;color:var(--ink);min-width:0}
+.search-box input:focus{outline:none}
+.search-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.qchip{font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);border-radius:999px;padding:7px 13px}
+.qchip:hover{border-color:var(--gold);color:var(--gold-deep)}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tool{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-card);padding:18px;display:flex;gap:14px;text-align:left;transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+.tool:hover{transform:translateY(-3px);box-shadow:var(--shadow-pop);border-color:var(--line-strong)}
+.tool .tic{width:42px;height:42px;flex:none;border-radius:11px;background:rgba(169,126,56,.13);color:var(--gold-deep);display:grid;place-items:center}
+html[data-theme="dark"] .tool .tic{background:rgba(217,184,120,.14);color:var(--gold-2)}
+.tool b{display:block;font-size:15px;margin-bottom:5px}
+.tool p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.tools-empty{grid-column:1/-1;border:1px dashed var(--line-strong);border-radius:var(--r-card);padding:26px;text-align:center;color:var(--muted);font-size:13.5px}
+
+/* ---------- Riel de corpus (evidencia, pista de contacto) ---------- */
+.corpus{background:var(--world);color:var(--on-dark)}
+.corpus .sec-kicker{color:var(--gold-2)}
+.corpus .sec-head h2{color:#F0E7D4}
+.corpus .sec-head .hint{color:var(--muted-on-dark)}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--gut) 18px;scroll-padding-left:var(--gut)}
+.rail::-webkit-scrollbar{height:8px}
+.rail::-webkit-scrollbar-thumb{background:rgba(217,184,120,.35);border-radius:8px}
+.pcard{flex:0 0 clamp(250px,28vw,372px);scroll-snap-align:start;position:relative;border-radius:var(--r-card);overflow:hidden;aspect-ratio:4/3;background:#0A1828}
+.pcard img{width:100%;height:100%;object-fit:cover;filter:saturate(.92);transition:transform .4s var(--ease)}
+.pcard:hover img{transform:scale(1.05)}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(8,18,32,.88) 92%)}
+.pcap{position:absolute;z-index:2;left:15px;right:15px;bottom:13px}
+.pcap b{display:block;font-family:var(--serif);font-size:17px;font-weight:600;color:#F3ECDA}
+.pcap span{font-size:12px;color:rgba(233,240,247,.82)}
+
+/* ---------- Fuentes y verificación (comparación) ---------- */
+.verify-grid{max-width:1280px;margin:0 auto;padding-inline:var(--gut);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.vcard{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-card);padding:24px;box-shadow:var(--shadow-card)}
+.vcard h3{font-family:var(--serif);font-size:21px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.vcard p{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.05em;padding:5px 13px;border-radius:999px}
+.pill.ok{color:var(--ok);background:var(--ok-bg);border:1px solid var(--ok-line)}
+.pill.pend{color:var(--pend);background:var(--pend-bg);border:1px solid var(--pend-line)}
+.srclist{list-style:none;display:flex;flex-direction:column}
+.srclist li{display:flex;align-items:center;gap:13px;padding:13px 4px;border-top:1px solid var(--line)}
+.srclist li:first-child{border-top:0}
+.srclist .ic{color:var(--gold-deep)}
+html[data-theme="dark"] .srclist .ic{color:var(--gold-2)}
+.srclist b{display:block;font-size:14px}
+.srclist span{font-size:12.5px;color:var(--muted)}
+.srclist .pill{margin-left:auto}
+
+/* ---------- Consultas de ejemplo (aplicación) ---------- */
+.examples{background:var(--panel)}
+.filters{max-width:1280px;margin:0 auto 22px;padding-inline:var(--gut);display:flex;flex-wrap:wrap;gap:9px}
+.fchip{font-size:13px;font-weight:600;border:1px solid var(--line-strong);background:var(--panel-2);color:var(--ink-soft);border-radius:999px;padding:8px 16px;transition:all .15s var(--ease)}
+.fchip.active{background:var(--world);color:#F1E9D6;border-color:var(--world)}
+.ex-grid{max-width:1280px;margin:0 auto;padding-inline:var(--gut);display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ex{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;box-shadow:var(--shadow-card);display:flex;flex-direction:column;transition:transform .18s var(--ease)}
+.ex:hover{transform:translateY(-3px)}
+.ex-photo{position:relative;aspect-ratio:16/9.4;overflow:hidden}
+.ex-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
+.ex-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,22,40,.06),rgba(9,22,40,.72))}
+.ex-num{position:absolute;z-index:2;top:12px;left:14px;font-family:var(--serif);font-size:13px;letter-spacing:.22em;color:var(--gold-2)}
+.ex-body{padding:18px;display:flex;flex-direction:column;gap:13px;flex:1}
+.ex-body blockquote{font-family:var(--serif);font-style:italic;font-size:16px;line-height:1.5;color:var(--ink);border-left:2px solid var(--gold);padding-left:14px}
+.ex-meta{font-size:12.5px;color:var(--muted);margin-top:auto}
+.ex .btn{justify-content:center;min-height:42px}
+.ex .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.ex .btn-ghost:hover{background:var(--canvas)}
+.ex-hidden{display:none}
+.ex-empty{max-width:1280px;margin:0 auto;padding-inline:var(--gut);display:none;color:var(--muted);font-size:14px}
+
+/* ---------- Proceso (narrative, pasos) ---------- */
+.process{background:var(--world-3);color:var(--on-dark)}
+.process .sec-kicker{color:var(--gold-2)}
+.process .sec-head h2{color:#F0E7D4}
+.steps{max-width:1280px;margin:0 auto;padding-inline:var(--gut);display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:paso}
+.step{position:relative;border:1px solid rgba(180,205,230,.18);border-radius:var(--r-card);padding:26px 22px;background:rgba(255,255,255,.04)}
+.step .n{font-family:var(--serif);font-size:34px;font-weight:700;color:var(--gold-2);line-height:1;margin-bottom:14px}
+.step h3{font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:9px;color:#F3ECDA}
+.step p{font-size:13.5px;color:var(--muted-on-dark)}
+.step .ic{position:absolute;top:22px;right:20px;color:var(--gold-2);opacity:.85}
+
+/* ---------- Cierre / contacto ---------- */
+.close{position:relative;overflow:hidden;color:var(--on-dark);background:var(--world-3)}
+.close-media{position:absolute;inset:0}
+.close-media img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.close::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,18,32,.96) 0%,rgba(10,26,46,.84) 46%,rgba(10,26,46,.58) 100%),linear-gradient(0deg,rgba(8,18,32,.72),transparent 46%)}
+.close-inner{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:clamp(56px,10vh,110px) var(--gut)}
+.close h2{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,3.6vw,3.3rem);line-height:1.12;max-width:20ch;margin-bottom:16px}
+.close .lead{font-size:15.5px;color:#DCE6EF;max-width:56ch;margin-bottom:28px}
+.contact-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:880px;margin-bottom:30px}
+.crow{display:flex;gap:13px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(180,205,230,.2);border-radius:var(--r-card);padding:15px 17px}
+.crow .ic{color:var(--gold-2)}
+.crow b{display:block;font-size:13px;color:#F3ECDA}
+.crow span{font-size:12.5px;color:var(--muted-on-dark)}
+.close-actions{display:flex;flex-wrap:wrap;gap:13px}
+
+/* ---------- Pie ---------- */
+footer{background:#071424;color:var(--muted-on-dark)}
+.foot-inner{max-width:1280px;margin:0 auto;padding:38px var(--gut) 20px;display:grid;grid-template-columns:1.3fr 1fr;gap:26px}
+footer .brand b{color:#F1E9D6}
+.foot-disc{font-size:12.5px;line-height:1.65;margin-top:14px;max-width:62ch;color:#8FA6BD}
+.foot-col h4{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);margin-bottom:12px}
+.socials{display:flex;gap:11px}
+.socials a{width:38px;height:38px;border-radius:11px;border:1px solid rgba(217,184,120,.32);display:grid;place-items:center;color:var(--gold-2)}
+.socials a:hover{background:rgba(217,184,120,.14)}
+.foot-bottom{max-width:1280px;margin:0 auto;padding:16px var(--gut) 26px;border-top:1px solid rgba(180,205,230,.14);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(18px);background:var(--world);color:#EDF3F8;border:1px solid rgba(217,184,120,.35);padding:13px 20px;border-radius:12px;font-size:13px;box-shadow:var(--shadow-pop);opacity:0;pointer-events:none;transition:.24s var(--ease);z-index:90;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- Reveles (base visible; animan solo con .js) ---------- */
+.rv{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+body.js .rv{opacity:0;transform:translateY(22px)}
+body.js .rv.in{opacity:1;transform:none}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1020px){
+  .thesis-grid,.platform-grid,.verify-grid{grid-template-columns:1fr}
+  .search-card{position:static}
+  .ex-grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:1fr}
+  .contact-rows{grid-template-columns:1fr}
+  .nav-links a:not(.btn){display:none}
+}
+@media(max-width:640px){
+  .tools-grid{grid-template-columns:1fr}
+  .ex-grid{grid-template-columns:1fr}
+  .thesis-stats{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:20px}
+  .foot-inner{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Iconos Phosphor (regular, currentColor) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-scales" viewBox="0 0 256 256" fill="currentColor"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 256 256" fill="currentColor"><path d="M243.32,116.69l-16-16a16,16,0,0,0-20.84-1.53L156.84,49.52a16,16,0,0,0-1.52-20.84l-16-16a16,16,0,0,0-22.63,0l-64,64a16,16,0,0,0,0,22.63l16,16a16,16,0,0,0,20.83,1.52L96.69,124,31.31,189.38A25,25,0,0,0,66.63,224.7L132,159.32l7.17,7.16a16,16,0,0,0,1.52,20.84l16,16a16,16,0,0,0,22.63,0l64-64A16,16,0,0,0,243.32,116.69ZM80,104,64,88l64-64,16,16ZM55.32,213.38a9,9,0,0,1-12.69,0,9,9,0,0,1,0-12.68L108,135.32,120.69,148ZM101,105.66,145.66,61,195,110.34,150.35,155ZM168,192l-16-16,4-4h0l56-56h0l4-4,16,16Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 256 256" fill="currentColor"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 256 256" fill="currentColor"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 256 256" fill="currentColor"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+  <symbol id="i-pending" viewBox="0 0 256 256" fill="currentColor"><path d="M96.26,37.05A8,8,0,0,1,102,27.29a104.11,104.11,0,0,1,52,0,8,8,0,0,1-2,15.75,8.15,8.15,0,0,1-2-.26,88.09,88.09,0,0,0-44,0A8,8,0,0,1,96.26,37.05ZM53.79,55.14a104.05,104.05,0,0,0-26,45,8,8,0,0,0,15.42,4.27,88,88,0,0,1,22-38.09A8,8,0,0,0,53.79,55.14ZM43.21,151.55a8,8,0,1,0-15.42,4.28,104.12,104.12,0,0,0,26,45,8,8,0,0,0,11.41-11.22A88.14,88.14,0,0,1,43.21,151.55ZM150,213.22a88,88,0,0,1-44,0,8,8,0,1,0-4,15.49,104.11,104.11,0,0,0,52,0,8,8,0,0,0-4-15.49ZM222.65,146a8,8,0,0,0-9.85,5.58,87.91,87.91,0,0,1-22,38.08,8,8,0,1,0,11.42,11.21,104,104,0,0,0,26-45A8,8,0,0,0,222.65,146Zm-9.86-41.54a8,8,0,0,0,15.42-4.28,104,104,0,0,0-26-45,8,8,0,1,0-11.41,11.22A88,88,0,0,1,212.79,104.45Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 256 256" fill="currentColor"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 256 256" fill="currentColor"><path d="M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 256 256" fill="currentColor"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 256 256" fill="currentColor"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 256 256" fill="currentColor"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 256 256" fill="currentColor"><path d="M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-15.49,113a8,8,0,0,1-4.77,5.49c-31.65,12.22-85.48,12-86,12H128c-.54,0-54.33.2-86-12a8,8,0,0,1-4.77-5.49C34.8,173.39,32,156.57,32,128s2.8-45.39,5.16-54.47A8,8,0,0,1,41.93,68c30.52-11.79,81.66-12,85.85-12h.27c.54,0,54.38-.18,86,12a8,8,0,0,1,4.77,5.49C221.2,82.61,224,99.43,224,128S221.2,173.39,218.84,182.47Z"/></symbol>
+  <symbol id="i-building" viewBox="0 0 256 256" fill="currentColor"><path d="M232,224H208V32h8a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16h8V224H24a8,8,0,0,0,0,16H232a8,8,0,0,0,0-16ZM64,32H192V224H160V184a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v40H64Zm80,192H112V192h32ZM88,64a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H96A8,8,0,0,1,88,64Zm48,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H144A8,8,0,0,1,136,64ZM88,104a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H96A8,8,0,0,1,88,104Zm48,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H144A8,8,0,0,1,136,104ZM88,144a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H96A8,8,0,0,1,88,144Zm48,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H144A8,8,0,0,1,136,144Z"/></symbol>
+</svg>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#inicio" aria-label="LEXIA AI Paraguay, inicio">
+      <span class="seal"><svg class="ic"><use href="#i-scales"/></svg></span>
+      <span><b>LEXIA AI</b><small>Derecho paraguayo · Asunción</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#plataforma">Plataforma</a>
+      <a href="#fuentes">Fuentes</a>
+      <a href="#consultas">Consultas</a>
+      <a href="#proceso">Proceso</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+        <svg class="ic-sm" id="iconSun"><use href="#i-sun"/></svg>
+        <svg class="ic-sm" id="iconMoon" style="display:none"><use href="#i-moon"/></svg>
+        <span id="themeLabel">Nocturno</span>
+      </button>
+      <a class="btn btn-gold btn-nav" href="#contacto">Consultar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 1 · Apertura: una protagonista, una acción -->
+  <section class="hero" id="inicio">
+    <div class="hero-media"><img src="assets/hero-palacio.jpg" alt="Palacio de justicia neoclásico al crepúsculo, fachada monumental iluminada"></div>
+    <div class="hero-inner">
+      <span class="eyebrow rv"><svg class="ic-sm"><use href="#i-shield"/></svg> Asistente jurídico especializado · Paraguay</span>
+      <h1 class="rv">El derecho paraguayo, <em>respondido con trazabilidad.</em></h1>
+      <p class="lead rv">Motor de consulta en lenguaje natural que contrasta la normativa vigente del Paraguay con fuentes oficiales y deja constancia del estado de cada cita.</p>
+      <p class="desc rv">Ideal para abogados, estudios y equipos legales: localizar la norma, seguir el expediente, redactar con apoyo y verificar la cita antes de presentarla.</p>
+      <div class="hero-actions rv">
+        <a class="btn btn-gold" href="#consultas"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</a>
+        <a class="btn btn-ghost" href="#fuentes"><svg class="ic-sm"><use href="#i-book"/></svg> Verificar en fuentes oficiales</a>
+      </div>
+      <div class="hero-stats rv">
+        <div class="hstat"><b>13</b><span>materias del ordenamiento (demostración)</span></div>
+        <div class="hstat"><b>5</b><span>fuentes oficiales en contraste</span></div>
+        <div class="hstat"><b>0</b><span>citas sin contraste en esta sesión</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Banda de credibilidad: fuentes -->
+  <div class="sources-band" aria-label="Fuentes oficiales de contraste">
+    <div class="sources-inner">
+      <span class="lbl">Contraste oficial</span>
+      <span class="src-chip"><svg class="ic"><use href="#i-book"/></svg> BACN · Biblioteca y Archivo Nacional</span>
+      <span class="src-chip"><svg class="ic"><use href="#i-scales"/></svg> CSJ · Corte Suprema de Justicia</span>
+      <span class="src-chip"><svg class="ic"><use href="#i-building"/></svg> Poder Judicial</span>
+      <span class="src-chip"><svg class="ic"><use href="#i-shield"/></svg> Ministerio Público</span>
+      <span class="src-chip"><svg class="ic"><use href="#i-chat"/></svg> MIC · Tecnologías de la información</span>
+    </div>
+  </div>
+
+  <!-- 3 · Tesis editorial -->
+  <section class="sec thesis" id="propuesta">
+    <div class="thesis-grid">
+      <div class="thesis-copy rv">
+        <div class="sec-kicker">La propuesta</div>
+        <h2>No es un chat cualquiera: es un asistente con fuentes, estado y rastro.</h2>
+        <p>Cada respuesta distingue la cita verificada en la fuente oficial vigente de la referencia aún pendiente de contraste. El usuario sabe qué puede citar con respaldo y qué debe revisar personalmente.</p>
+        <p>La interfaz se organiza como un entorno de trabajo jurídico: consulta, expedientes, plazos y normas en un mismo espacio, con datos de demostración en esta maqueta.</p>
+        <div class="thesis-stats">
+          <div class="tstat"><b>RAG</b><span>Repositorio documental indexado propio</span></div>
+          <div class="tstat"><b>Fuente</b><span>Cita con enlace y estado de verificación</span></div>
+          <div class="tstat"><b>Rastro</b><span>Trazabilidad de cada consulta realizada</span></div>
+        </div>
+      </div>
+      <figure class="thesis-photo rv">
+        <img src="assets/columnas-gen.jpg" alt="Columnas del tribunal al atardecer, detalle arquitectónico">
+        <figcaption><b>Arquitectura judicial, lenguaje institucional</b>Evidencia y orden detrás de cada respuesta.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4 · Plataforma: herramientas reales con búsqueda funcional -->
+  <section class="sec platform" id="plataforma">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker">Plataforma</div>
+        <h2>Entorno de trabajo jurídico, herramienta por herramienta</h2>
+      </div>
+      <p class="hint">Escriba en el buscador para filtrar las herramientas por palabra clave; los resultados se actualizan en pantalla.</p>
+    </div>
+    <div class="platform-grid">
+      <aside class="search-card rv">
+        <label for="toolSearch">Buscar herramienta</label>
+        <div class="search-box">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input id="toolSearch" type="search" placeholder="expediente, escrito, plazos, normas…" autocomplete="off">
+        </div>
+        <p class="search-note">Atajos sugeridos:</p>
+        <div class="quick-chips">
+          <button class="qchip" type="button" data-q="expediente">Expedientes</button>
+          <button class="qchip" type="button" data-q="escrito">Escritos</button>
+          <button class="qchip" type="button" data-q="plazo">Plazos</button>
+          <button class="qchip" type="button" data-q="norma">Normas</button>
+        </div>
+      </aside>
+      <div class="tools-grid" id="toolsGrid">
+        <button class="tool rv" type="button" data-tags="chat consulta lenguaje natural preguntas">
+          <span class="tic"><svg class="ic"><use href="#i-chat"/></svg></span>
+          <span><b>Chat Ley Py</b><p>Consultas en lenguaje natural sobre Civil, Penal, Laboral, Comercial y más materias.</p></span>
+        </button>
+        <button class="tool rv" type="button" data-tags="expediente carpeta proceso juzgado partes causa">
+          <span class="tic"><svg class="ic"><use href="#i-file"/></svg></span>
+          <span><b>Visor de Expedientes</b><p>Carpetas procesales, juzgados, partes y control documental por causa.</p></span>
+        </button>
+        <button class="tool rv" type="button" data-tags="redactor escrito documento plantilla demanda memorial">
+          <span class="tic"><svg class="ic"><use href="#i-gavel"/></svg></span>
+          <span><b>Redactor Judicial</b><p>Plantillas de escritos con estructura jurídica editable y guía de requisitos.</p></span>
+        </button>
+        <button class="tool rv" type="button" data-tags="leyes jurisprudencia normas códigos artículos fallos búsqueda">
+          <span class="tic"><svg class="ic"><use href="#i-book"/></svg></span>
+          <span><b>Leyes y Jurisprudencia</b><p>Búsqueda por cuerpo normativo, artículo, tema y precedentes judiciales.</p></span>
+        </button>
+        <button class="tool rv" type="button" data-tags="plazos términos agenda vencimiento calendario proceso">
+          <span class="tic"><svg class="ic"><use href="#i-cal"/></svg></span>
+          <span><b>Plazos Procesales</b><p>Agenda de términos judiciales y alertas de vencimiento por expediente.</p></span>
+        </button>
+        <button class="tool rv" type="button" data-tags="analítica reportes métricas estadísticas despacho exportación">
+          <span class="tic"><svg class="ic"><use href="#i-chart"/></svg></span>
+          <span><b>Analítica y Reportes</b><p>Métricas del despacho, distribución de causas y exportación de resultados.</p></span>
+        </button>
+        <p class="tools-empty" id="toolsEmpty" hidden>No hay herramientas que coincidan con esa palabra clave. Pruebe “expediente”, “norma” o “plazo”.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Evidencia: riel fotográfico del entorno y corpus -->
+  <section class="sec corpus" id="entorno">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker">Entorno y corpus</div>
+        <h2>Espacios y archivos que sostienen la práctica legal</h2>
+      </div>
+      <p class="hint">Imágenes de la sede institucional, el repositorio documental y el entorno corporativo de la maqueta.</p>
+    </div>
+    <div class="rail rv">
+      <figure class="pcard"><img src="assets/fachada-dorado.jpg" alt="Fachada dorada de la sede institucional"><figcaption class="pcap"><b>Sede institucional</b><span>Recepción y cara visible del estudio.</span></figcaption></figure>
+      <figure class="pcard"><img src="assets/biblioteca-gen.jpg" alt="Corredor de biblioteca jurídica con estanterías de roble"><figcaption class="pcap"><b>Repositorio documental</b><span>Códigos y doctrina indexada para el RAG.</span></figcaption></figure>
+      <figure class="pcard"><img src="assets/justicia.jpg" alt="Escultura de la justicia en el vestíbulo"><figcaption class="pcap"><b>Símbolo de la función judicial</b><span>Equilibrio y contradicción ordenada.</span></figcaption></figure>
+      <figure class="pcard"><img src="assets/recepcion.jpg" alt="Recepción del estudio con luz natural"><figcaption class="pcap"><b>Recepción y atención</b><span>Punto de encuentro con clientes y abogados.</span></figcaption></figure>
+      <figure class="pcard"><img src="assets/distrito.jpg" alt="Distrito financiero urbano al atardecer"><figcaption class="pcap"><b>Entorno corporativo</b><span>Clientes empresariales y comercio regional.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 6 · Comparación: cita verificada vs pendiente -->
+  <section class="sec" id="fuentes">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker">Verificación</div>
+        <h2>Estado claro de cada cita, antes de usarla</h2>
+      </div>
+      <p class="hint">Dos estados sin ambigüedad: lo verificado contra fuente oficial y lo que falta contraste.</p>
+    </div>
+    <div class="verify-grid">
+      <article class="vcard rv">
+        <h3><span class="pill ok"><svg class="ic-sm"><use href="#i-check"/></svg> Verificada</span></h3>
+        <p>Cita localizada en una fuente oficial paraguaya vigente, con cuerpo normativo, artículo y estado de vigencia registrados en la respuesta.</p>
+        <ul class="srclist">
+          <li><svg class="ic"><use href="#i-book"/></svg><span><b>BACN</b><span>Legislación nacional actualizada</span></span><span class="pill ok">Contrastada</span></li>
+          <li><svg class="ic"><use href="#i-scales"/></svg><span><b>CSJ</b><span>Jurisprudencia y acuerdos judiciales</span></span><span class="pill ok">Contrastada</span></li>
+        </ul>
+      </article>
+      <article class="vcard rv">
+        <h3><span class="pill pend"><svg class="ic-sm"><use href="#i-pending"/></svg> Pendiente</span></h3>
+        <p>Referencia aún sin contraste oficial completo: se marca para que el profesional la revise en la fuente original antes de incorporarla al escrito.</p>
+        <ul class="srclist">
+          <li><svg class="ic"><use href="#i-building"/></svg><span><b>Poder Judicial</b><span>Boletín de causas y acuerdos</span></span><span class="pill pend">En revisión</span></li>
+          <li><svg class="ic"><use href="#i-shield"/></svg><span><b>Ministerio Público</b><span>Criterios fiscales y manuales</span></span><span class="pill pend">En revisión</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7 · Aplicación: consultas de ejemplo con filtro funcional -->
+  <section class="sec examples" id="consultas">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker">Consultas de ejemplo</div>
+        <h2>Preguntas ilustradas de la plataforma</h2>
+      </div>
+      <p class="hint">Filtre por materia; cada tarjeta reproduce una consulta demostrativa, sin procesamiento real en esta vista.</p>
+    </div>
+    <div class="filters rv" role="group" aria-label="Filtrar consultas por materia">
+      <button class="fchip active" type="button" data-filter="todas">Todas</button>
+      <button class="fchip" type="button" data-filter="procesal">Procesal Civil</button>
+      <button class="fchip" type="button" data-filter="comercial">Comercial</button>
+      <button class="fchip" type="button" data-filter="penal">Penal</button>
+      <button class="fchip" type="button" data-filter="tecnologia">Tecnología jurídica</button>
+    </div>
+    <div class="ex-grid" id="exGrid">
+      <article class="ex rv" data-materia="procesal">
+        <div class="ex-photo"><span class="ex-num">N° 01</span><img src="assets/justicia.jpg" alt="Símbolo de la justicia"></div>
+        <div class="ex-body">
+          <blockquote>Analiza los requisitos esenciales del artículo 215 del Código Procesal Civil paraguayo para una demanda ordinaria.</blockquote>
+          <div class="ex-meta">Procesal Civil · Admisión de la demanda</div>
+          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+        </div>
+      </article>
+      <article class="ex rv" data-materia="procesal">
+        <div class="ex-photo"><span class="ex-num">N° 02</span><img src="assets/recepcion.jpg" alt="Recepción del estudio jurídico"></div>
+        <div class="ex-body">
+          <blockquote>Explica alcance y plazos del recurso de reposición y de la apelación en subsidio en el fuero civil.</blockquote>
+          <div class="ex-meta">Procesal Civil · Recursos y plazos</div>
+          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+        </div>
+      </article>
+      <article class="ex rv" data-materia="comercial">
+        <div class="ex-photo"><span class="ex-num">N° 03</span><img src="assets/distrito.jpg" alt="Distrito financiero corporativo"></div>
+        <div class="ex-body">
+          <blockquote>Contrasta el régimen de sociedades comerciales y los requisitos de modificación estatutaria vigentes.</blockquote>
+          <div class="ex-meta">Comercial · Sociedades y contratos</div>
+          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+        </div>
+      </article>
+      <article class="ex rv" data-materia="penal">
+        <div class="ex-photo"><span class="ex-num">N° 04</span><img src="assets/biblioteca-corredor.jpg" alt="Corredor de archivos jurídicos"></div>
+        <div class="ex-body">
+          <blockquote>Requiere los presupuestos de la acción penal privada y su trámite ante el juzgado competente.</blockquote>
+          <div class="ex-meta">Penal · Acción penal y competencia</div>
+          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+        </div>
+      </article>
+      <article class="ex rv" data-materia="tecnologia">
+        <div class="ex-photo"><span class="ex-num">N° 05</span><img src="assets/colonnata.jpg" alt="Columnata institucional de tribunal"></div>
+        <div class="ex-body">
+          <blockquote>Verifica en fuentes oficiales el marco paraguayo sobre firma electrónica y documentos digitales.</blockquote>
+          <div class="ex-meta">Tecnología jurídica · Contraste oficial</div>
+          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+        </div>
+      </article>
+      <article class="ex rv" data-materia="tecnologia">
+        <div class="ex-photo"><span class="ex-num">N° 06</span><img src="assets/palacio-noche.jpg" alt="Palacio de justicia iluminado por la noche"></div>
+        <div class="ex-body">
+          <blockquote>Requiere condiciones y validez de la cédula electrónica y la notificación digital en el proceso.</blockquote>
+          <div class="ex-meta">Tecnología jurídica · Notificaciones digitales</div>
+          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+        </div>
+      </article>
+    </div>
+    <p class="ex-empty" id="exEmpty">No hay consultas en esta materia para la demostración; pruebe otro filtro.</p>
+  </section>
+
+  <!-- 8 · Proceso: secuencia real numerada -->
+  <section class="sec process" id="proceso">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker">Cómo funciona</div>
+        <h2>Del planteamiento de la duda a la cita con respaldo</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <article class="step rv">
+        <svg class="ic"><use href="#i-chat"/></svg>
+        <div class="n">01</div>
+        <h3>Formular la consulta</h3>
+        <p>El profesional plantea la duda en lenguaje natural o elige una materia del catálogo jurídico paraguayo.</p>
+      </article>
+      <article class="step rv">
+        <svg class="ic"><use href="#i-shield"/></svg>
+        <div class="n">02</div>
+        <h3>Contraste con corpus y fuentes</h3>
+        <p>El motor recorre el repositorio indexado y compara cada referencia con las fuentes oficiales vigentes.</p>
+      </article>
+      <article class="step rv">
+        <svg class="ic"><use href="#i-file"/></svg>
+        <div class="n">03</div>
+        <h3>Respuesta citada y trazable</h3>
+        <p>La respuesta diferencia citas verificadas de referencias pendientes y conserva el rastro de la sesión.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 9 · Cierre con contacto -->
+  <section class="close" id="contacto">
+    <div class="close-media"><img src="assets/cierre-noche.jpg" alt="Edificio jurídico iluminado al anochecer con espacio oscuro para el titular"></div>
+    <div class="close-inner">
+      <span class="eyebrow rv"><svg class="ic-sm"><use href="#i-pin"/></svg> Asunción, Paraguay</span>
+      <h2 class="rv">Empiece con su primera consulta jurídica</h2>
+      <p class="lead rv">Demostración visual del entorno: el procesamiento de consultas y el corpus se habilitan en la aplicación de origen. Los datos de contacto son ilustrativos.</p>
+      <div class="contact-rows rv">
+        <div class="crow"><svg class="ic"><use href="#i-phone"/></svg><span><b>Teléfono (demostración)</b><span>+595 21 000 0000</span></span></div>
+        <div class="crow"><svg class="ic"><use href="#i-mail"/></svg><span><b>Correo (demostración)</b><span>consulta@lexiapy.com</span></span></div>
+        <div class="crow"><svg class="ic"><use href="#i-pin"/></svg><span><b>Oficina · Asunción</b><span>Av. Aviadores del Chaco, zona corporativa</span></span></div>
+      </div>
+      <div class="close-actions rv">
+        <a class="btn btn-gold" href="#inicio"><svg class="ic-sm"><use href="#i-arrow"/></svg> Enviar consulta demostrativa</a>
+        <a class="btn btn-ghost" href="#plataforma">Recorrer la plataforma</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <a class="brand" href="#inicio">
+        <span class="seal"><svg class="ic"><use href="#i-scales"/></svg></span>
+        <span><b>LEXIA AI Paraguay</b><small>Motor especializado en derecho paraguayo</small></span>
+      </a>
+      <p class="foot-disc">Maqueta de demostración con fines visuales. Asistencia orientativa: no sustituye el asesoramiento profesional, ni el control directo de los textos oficiales vigentes. Las cifras, datos de contacto y expedientes mostrados son ilustrativos.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Seguimiento</h4>
+      <div class="socials">
+        <a href="#" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg class="ic"><use href="#i-youtube"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 LEXIA AI Paraguay · Maqueta premium de demostración</span>
+    <span>Fuentes de referencia: BACN · CSJ · Poder Judicial · Ministerio Público</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  document.body.classList.add('js');
+
+  /* ---------- Tema claro / oscuro ---------- */
+  var root=document.documentElement;
+  var toggle=document.getElementById('themeToggle');
+  var iconSun=document.getElementById('iconSun');
+  var iconMoon=document.getElementById('iconMoon');
+  var label=document.getElementById('themeLabel');
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    var dark=t==='dark';
+    iconSun.style.display=dark?'none':'block';
+    iconMoon.style.display=dark?'block':'none';
+    label.textContent=dark?'Diurno':'Nocturno';
+    try{localStorage.setItem('lexia-theme',t);}catch(e){}
+  }
+  var saved=null; try{saved=localStorage.getItem('lexia-theme');}catch(e){}
+  apply(saved || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  toggle.addEventListener('click',function(){
+    apply(root.getAttribute('data-theme')==='dark'?'light':'dark');
+  });
+
+  /* ---------- Buscador de herramientas (filtro real) ---------- */
+  var input=document.getElementById('toolSearch');
+  var tools=[].slice.call(document.querySelectorAll('#toolsGrid .tool'));
+  var empty=document.getElementById('toolsEmpty');
+  function filterTools(q){
+    q=(q||'').trim().toLowerCase();
+    var shown=0;
+    tools.forEach(function(t){
+      var hay=t.dataset.tags.toLowerCase()+' '+t.textContent.toLowerCase();
+      var ok=!q||hay.indexOf(q)>-1;
+      t.classList.toggle('ex-hidden',!ok);
+      if(ok) shown++;
+    });
+    empty.hidden=shown>0;
+  }
+  input.addEventListener('input',function(){filterTools(input.value);});
+  document.querySelectorAll('.qchip').forEach(function(c){
+    c.addEventListener('click',function(){input.value=c.dataset.q;filterTools(c.dataset.q);input.focus();});
+  });
+
+  /* ---------- Filtro de consultas por materia ---------- */
+  var chips=[].slice.call(document.querySelectorAll('.fchip'));
+  var cards=[].slice.call(document.querySelectorAll('#exGrid .ex'));
+  var exEmpty=document.getElementById('exEmpty');
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active');
+      var f=c.dataset.filter,shown=0;
+      cards.forEach(function(card){
+        var ok=f==='todas'||card.dataset.materia===f;
+        card.classList.toggle('ex-hidden',!ok);
+        if(ok) shown++;
+      });
+      exEmpty.style.display=shown? 'none':'block';
+    });
+  });
+
+  /* ---------- Toast de demostración ---------- */
+  var toast=document.getElementById('toast'),timer=null;
+  function notify(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},2800);
+  }
+  document.querySelectorAll('.consult-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      notify('Vista previa de demostración: la consulta se procesa en la aplicación de origen.');
+    });
+  });
+  document.querySelectorAll('.btn-gold[href="#contacto"], .btn-gold[href="#consultas"]').forEach(function(b){
+    b.addEventListener('click',function(){ /* ancla nativa; sin acción simulada */ });
+  });
+
+  /* ---------- Revelado al hacer scroll (aditivo; base visible sin JS) ---------- */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
