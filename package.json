@@ -1,13 +1,14 @@
 {
   "name": "lexia-ai-paraguay",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node server.js",
-    "start": "node server.js",
-    "build": "node --check server.js",
-    "lint": "node --check server.js"
+    "dev": "bun --watch server.js",
+    "start": "bun server.js",
+    "build": "bun build --target=bun --outfile=/tmp/lexia-build-check.js server.js",
+    "lint": "bun build --target=bun --outfile=/tmp/lexia-lint-check.js server.js",
+    "test": "bun test tests/"
   },
   "dependencies": {
     "express": "^5.3.0"
