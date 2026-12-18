@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="LEXIA AI Paraguay · Motor especializado en derecho paraguayo: consultas en lenguaje natural, contraste con fuentes oficiales y trazabilidad de citas. Maqueta premium de demostración.">
-<title>LEXIA AI Paraguay · Motor jurídico premium</title>
+<meta name="description" content="LEXIA AI Paraguay · Plataforma jurídica con 54 agentes especializados: consultas sobre derecho paraguayo, corpus verificable, cálculo de plazos, expedientes y revisión humana.">
+<title>LEXIA AI Paraguay · Plataforma jurídica</title>
 <script>
 try{if(localStorage.getItem('lexia-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}
 </script>
@@ -110,6 +110,7 @@ header{
 .sources-inner .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
 .src-chip{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#D7E2EC;background:rgba(255,255,255,.05);border:1px solid rgba(180,205,230,.22);border-radius:999px;padding:8px 15px}
 .src-chip .ic{width:16px;height:16px;color:var(--gold-2)}
+.src-note{font-size:11.5px;color:var(--muted-on-dark);margin-left:auto}
 
 /* ---------- Secciones genéricas ---------- */
 section{position:relative}
@@ -259,6 +260,19 @@ footer .brand b{color:#F1E9D6}
 body.js .rv{opacity:0;transform:translateY(22px)}
 body.js .rv.in{opacity:1;transform:none}
 
+/* ---------- Formulario de contacto real ---------- */
+.lead-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px;margin-bottom:24px;background:rgba(255,255,255,.07);border:1px solid rgba(180,205,230,.2);border-radius:var(--r-card);padding:18px}
+.lead-form .lf{display:flex;flex-direction:column;gap:6px}
+.lead-form .full{grid-column:1/-1}
+.lead-form label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);font-weight:700}
+.lead-form input,.lead-form textarea{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.5);border-radius:10px;padding:11px 13px;font:inherit;font-size:14px;color:#14253A;min-height:42px}
+.lead-form textarea{min-height:96px;resize:vertical}
+.lead-form .form-status{grid-column:1/-1;font-size:12.5px;color:#E4ECF4;min-height:18px}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.foot-links a{color:#C8D6E4}
+.foot-links a:hover{color:var(--gold-2)}
+@media(max-width:640px){.lead-form{grid-template-columns:1fr}}
+
 /* ---------- Responsive ---------- */
 @media(max-width:1020px){
   .thesis-grid,.platform-grid,.verify-grid{grid-template-columns:1fr}
@@ -320,12 +334,13 @@ body.js .rv.in{opacity:1;transform:none}
       <a href="#fuentes">Fuentes</a>
       <a href="#consultas">Consultas</a>
       <a href="#proceso">Proceso</a>
+      <a href="/app">Acceso</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
         <svg class="ic-sm" id="iconSun"><use href="#i-sun"/></svg>
         <svg class="ic-sm" id="iconMoon" style="display:none"><use href="#i-moon"/></svg>
         <span id="themeLabel">Nocturno</span>
       </button>
-      <a class="btn btn-gold btn-nav" href="#contacto">Consultar</a>
+      <a class="btn btn-gold btn-nav" href="/app#/consulta">Consultar</a>
     </nav>
   </div>
 </header>
@@ -337,16 +352,16 @@ body.js .rv.in{opacity:1;transform:none}
     <div class="hero-inner">
       <span class="eyebrow rv"><svg class="ic-sm"><use href="#i-shield"/></svg> Asistente jurídico especializado · Paraguay</span>
       <h1 class="rv">El derecho paraguayo, <em>respondido con trazabilidad.</em></h1>
-      <p class="lead rv">Motor de consulta en lenguaje natural que contrasta la normativa vigente del Paraguay con fuentes oficiales y deja constancia del estado de cada cita.</p>
+      <p class="lead rv">Motor de consulta en lenguaje natural que contrasta la normativa del Paraguay con el corpus autorizado de cada organización y deja constancia del estado de cada cita.</p>
       <p class="desc rv">Ideal para abogados, estudios y equipos legales: localizar la norma, seguir el expediente, redactar con apoyo y verificar la cita antes de presentarla.</p>
       <div class="hero-actions rv">
-        <a class="btn btn-gold" href="#consultas"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</a>
-        <a class="btn btn-ghost" href="#fuentes"><svg class="ic-sm"><use href="#i-book"/></svg> Verificar en fuentes oficiales</a>
+        <a class="btn btn-gold" href="/app#/consulta"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</a>
+        <a class="btn btn-ghost" href="/app#/fuentes"><svg class="ic-sm"><use href="#i-book"/></svg> Verificar en fuentes oficiales</a>
       </div>
       <div class="hero-stats rv">
-        <div class="hstat"><b>13</b><span>materias del ordenamiento (demostración)</span></div>
-        <div class="hstat"><b>5</b><span>fuentes oficiales en contraste</span></div>
-        <div class="hstat"><b>0</b><span>citas sin contraste en esta sesión</span></div>
+        <div class="hstat"><b>54</b><span>agentes jurídicos versionados</span></div>
+        <div class="hstat"><b>6</b><span>grupos funcionales compartidos</span></div>
+        <div class="hstat"><b>1</b><span>registro de auditoría por ejecución</span></div>
       </div>
     </div>
   </section>
@@ -354,12 +369,13 @@ body.js .rv.in{opacity:1;transform:none}
   <!-- 2 · Banda de credibilidad: fuentes -->
   <div class="sources-band" aria-label="Fuentes oficiales de contraste">
     <div class="sources-inner">
-      <span class="lbl">Contraste oficial</span>
+      <span class="lbl">Marco de fuentes</span>
       <span class="src-chip"><svg class="ic"><use href="#i-book"/></svg> BACN · Biblioteca y Archivo Nacional</span>
       <span class="src-chip"><svg class="ic"><use href="#i-scales"/></svg> CSJ · Corte Suprema de Justicia</span>
       <span class="src-chip"><svg class="ic"><use href="#i-building"/></svg> Poder Judicial</span>
       <span class="src-chip"><svg class="ic"><use href="#i-shield"/></svg> Ministerio Público</span>
       <span class="src-chip"><svg class="ic"><use href="#i-chat"/></svg> MIC · Tecnologías de la información</span>
+      <span class="src-note">Corpus cargado por cada organización · sin automatización de portales</span>
     </div>
   </div>
 
@@ -369,10 +385,10 @@ body.js .rv.in{opacity:1;transform:none}
       <div class="thesis-copy rv">
         <div class="sec-kicker">La propuesta</div>
         <h2>No es un chat cualquiera: es un asistente con fuentes, estado y rastro.</h2>
-        <p>Cada respuesta distingue la cita verificada en la fuente oficial vigente de la referencia aún pendiente de contraste. El usuario sabe qué puede citar con respaldo y qué debe revisar personalmente.</p>
-        <p>La interfaz se organiza como un entorno de trabajo jurídico: consulta, expedientes, plazos y normas en un mismo espacio, con datos de demostración en esta maqueta.</p>
+        <p>Cada respuesta distingue la cita verificada en una fuente registrada y vigente de la referencia aún pendiente de contraste. El usuario sabe qué puede citar con respaldo y qué debe revisar personalmente.</p>
+        <p>La interfaz se organiza como un entorno de trabajo jurídico: consulta, expedientes, plazos y normas en un mismo espacio, con datos aislados por organización y auditoría de cada ejecución.</p>
         <div class="thesis-stats">
-          <div class="tstat"><b>RAG</b><span>Repositorio documental indexado propio</span></div>
+          <div class="tstat"><b>Corpus</b><span>Repositorio documental propio por organización</span></div>
           <div class="tstat"><b>Fuente</b><span>Cita con enlace y estado de verificación</span></div>
           <div class="tstat"><b>Rastro</b><span>Trazabilidad de cada consulta realizada</span></div>
         </div>
@@ -409,27 +425,27 @@ body.js .rv.in{opacity:1;transform:none}
         </div>
       </aside>
       <div class="tools-grid" id="toolsGrid">
-        <button class="tool rv" type="button" data-tags="chat consulta lenguaje natural preguntas">
+        <button class="tool rv" type="button" data-tags="chat consulta lenguaje natural preguntas" data-open="#/consulta">
           <span class="tic"><svg class="ic"><use href="#i-chat"/></svg></span>
           <span><b>Chat Ley Py</b><p>Consultas en lenguaje natural sobre Civil, Penal, Laboral, Comercial y más materias.</p></span>
         </button>
-        <button class="tool rv" type="button" data-tags="expediente carpeta proceso juzgado partes causa">
+        <button class="tool rv" type="button" data-tags="expediente carpeta proceso juzgado partes causa" data-open="#/expedientes">
           <span class="tic"><svg class="ic"><use href="#i-file"/></svg></span>
           <span><b>Visor de Expedientes</b><p>Carpetas procesales, juzgados, partes y control documental por causa.</p></span>
         </button>
-        <button class="tool rv" type="button" data-tags="redactor escrito documento plantilla demanda memorial">
+        <button class="tool rv" type="button" data-tags="redactor escrito documento plantilla demanda memorial" data-open="#/agentes/legal-drafting">
           <span class="tic"><svg class="ic"><use href="#i-gavel"/></svg></span>
           <span><b>Redactor Judicial</b><p>Plantillas de escritos con estructura jurídica editable y guía de requisitos.</p></span>
         </button>
-        <button class="tool rv" type="button" data-tags="leyes jurisprudencia normas códigos artículos fallos búsqueda">
+        <button class="tool rv" type="button" data-tags="leyes jurisprudencia normas códigos artículos fallos búsqueda" data-open="#/fuentes">
           <span class="tic"><svg class="ic"><use href="#i-book"/></svg></span>
           <span><b>Leyes y Jurisprudencia</b><p>Búsqueda por cuerpo normativo, artículo, tema y precedentes judiciales.</p></span>
         </button>
-        <button class="tool rv" type="button" data-tags="plazos términos agenda vencimiento calendario proceso">
+        <button class="tool rv" type="button" data-tags="plazos términos agenda vencimiento calendario proceso" data-open="#/plazos">
           <span class="tic"><svg class="ic"><use href="#i-cal"/></svg></span>
           <span><b>Plazos Procesales</b><p>Agenda de términos judiciales y alertas de vencimiento por expediente.</p></span>
         </button>
-        <button class="tool rv" type="button" data-tags="analítica reportes métricas estadísticas despacho exportación">
+        <button class="tool rv" type="button" data-tags="analítica reportes métricas estadísticas despacho exportación" data-open="#/panel">
           <span class="tic"><svg class="ic"><use href="#i-chart"/></svg></span>
           <span><b>Analítica y Reportes</b><p>Métricas del despacho, distribución de causas y exportación de resultados.</p></span>
         </button>
@@ -468,18 +484,18 @@ body.js .rv.in{opacity:1;transform:none}
     <div class="verify-grid">
       <article class="vcard rv">
         <h3><span class="pill ok"><svg class="ic-sm"><use href="#i-check"/></svg> Verificada</span></h3>
-        <p>Cita localizada en una fuente oficial paraguaya vigente, con cuerpo normativo, artículo y estado de vigencia registrados en la respuesta.</p>
+        <p>Una cita solo se marca verificada cuando la fuente está registrada en el corpus de su organización, el artículo coincide, la vigencia está declarada y existe fecha de verificación.</p>
         <ul class="srclist">
-          <li><svg class="ic"><use href="#i-book"/></svg><span><b>BACN</b><span>Legislación nacional actualizada</span></span><span class="pill ok">Contrastada</span></li>
-          <li><svg class="ic"><use href="#i-scales"/></svg><span><b>CSJ</b><span>Jurisprudencia y acuerdos judiciales</span></span><span class="pill ok">Contrastada</span></li>
+          <li><svg class="ic"><use href="#i-book"/></svg><span><b>Fuente primaria registrada</b><span>Norma, artículo y fecha de contraste</span></span><span class="pill ok">Verificada</span></li>
+          <li><svg class="ic"><use href="#i-scales"/></svg><span><b>Jurisprudencia localizada</b><span>Tribunal, fecha y pasaje relevante</span></span><span class="pill ok">Verificada</span></li>
         </ul>
       </article>
       <article class="vcard rv">
         <h3><span class="pill pend"><svg class="ic-sm"><use href="#i-pending"/></svg> Pendiente</span></h3>
-        <p>Referencia aún sin contraste oficial completo: se marca para que el profesional la revise en la fuente original antes de incorporarla al escrito.</p>
+        <p>Si la referencia no se localiza o la vigencia no está confirmada, queda marcada para que el profesional la revise en la fuente original antes de usarla en un escrito.</p>
         <ul class="srclist">
-          <li><svg class="ic"><use href="#i-building"/></svg><span><b>Poder Judicial</b><span>Boletín de causas y acuerdos</span></span><span class="pill pend">En revisión</span></li>
-          <li><svg class="ic"><use href="#i-shield"/></svg><span><b>Ministerio Público</b><span>Criterios fiscales y manuales</span></span><span class="pill pend">En revisión</span></li>
+          <li><svg class="ic"><use href="#i-building"/></svg><span><b>Fuente no localizada</b><span>Sin coincidencia en el corpus cargado</span></span><span class="pill pend">No verificada</span></li>
+          <li><svg class="ic"><use href="#i-shield"/></svg><span><b>Vigencia sin confirmar</b><span>Falta fecha de contraste oficial</span></span><span class="pill pend">Pendiente</span></li>
         </ul>
       </article>
     </div>
@@ -492,7 +508,7 @@ body.js .rv.in{opacity:1;transform:none}
         <div class="sec-kicker">Consultas de ejemplo</div>
         <h2>Preguntas ilustradas de la plataforma</h2>
       </div>
-      <p class="hint">Filtre por materia; cada tarjeta reproduce una consulta demostrativa, sin procesamiento real en esta vista.</p>
+      <p class="hint">Filtre por materia; cada consulta se abre en el espacio de trabajo con la pregunta ya cargada.</p>
     </div>
     <div class="filters rv" role="group" aria-label="Filtrar consultas por materia">
       <button class="fchip active" type="button" data-filter="todas">Todas</button>
@@ -507,7 +523,7 @@ body.js .rv.in{opacity:1;transform:none}
         <div class="ex-body">
           <blockquote>Analiza los requisitos esenciales del artículo 215 del Código Procesal Civil paraguayo para una demanda ordinaria.</blockquote>
           <div class="ex-meta">Procesal Civil · Admisión de la demanda</div>
-          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+          <button class="btn btn-ghost consult-btn" type="button" data-q="Analiza los requisitos esenciales del artículo 215 del Código Procesal Civil paraguayo para una demanda ordinaria."><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
         </div>
       </article>
       <article class="ex rv" data-materia="procesal">
@@ -515,7 +531,7 @@ body.js .rv.in{opacity:1;transform:none}
         <div class="ex-body">
           <blockquote>Explica alcance y plazos del recurso de reposición y de la apelación en subsidio en el fuero civil.</blockquote>
           <div class="ex-meta">Procesal Civil · Recursos y plazos</div>
-          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+          <button class="btn btn-ghost consult-btn" type="button" data-q="Explica alcance y plazos del recurso de reposición y de la apelación en subsidio en el fuero civil."><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
         </div>
       </article>
       <article class="ex rv" data-materia="comercial">
@@ -523,7 +539,7 @@ body.js .rv.in{opacity:1;transform:none}
         <div class="ex-body">
           <blockquote>Contrasta el régimen de sociedades comerciales y los requisitos de modificación estatutaria vigentes.</blockquote>
           <div class="ex-meta">Comercial · Sociedades y contratos</div>
-          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+          <button class="btn btn-ghost consult-btn" type="button" data-q="Contrasta el régimen de sociedades comerciales y los requisitos de modificación estatutaria vigentes."><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
         </div>
       </article>
       <article class="ex rv" data-materia="penal">
@@ -531,7 +547,7 @@ body.js .rv.in{opacity:1;transform:none}
         <div class="ex-body">
           <blockquote>Requiere los presupuestos de la acción penal privada y su trámite ante el juzgado competente.</blockquote>
           <div class="ex-meta">Penal · Acción penal y competencia</div>
-          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+          <button class="btn btn-ghost consult-btn" type="button" data-q="Requiere los presupuestos de la acción penal privada y su trámite ante el juzgado competente."><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
         </div>
       </article>
       <article class="ex rv" data-materia="tecnologia">
@@ -539,7 +555,7 @@ body.js .rv.in{opacity:1;transform:none}
         <div class="ex-body">
           <blockquote>Verifica en fuentes oficiales el marco paraguayo sobre firma electrónica y documentos digitales.</blockquote>
           <div class="ex-meta">Tecnología jurídica · Contraste oficial</div>
-          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+          <button class="btn btn-ghost consult-btn" type="button" data-q="Verifica en fuentes oficiales el marco paraguayo sobre firma electrónica y documentos digitales."><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
         </div>
       </article>
       <article class="ex rv" data-materia="tecnologia">
@@ -547,7 +563,7 @@ body.js .rv.in{opacity:1;transform:none}
         <div class="ex-body">
           <blockquote>Requiere condiciones y validez de la cédula electrónica y la notificación digital en el proceso.</blockquote>
           <div class="ex-meta">Tecnología jurídica · Notificaciones digitales</div>
-          <button class="btn btn-ghost consult-btn" type="button"><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
+          <button class="btn btn-ghost consult-btn" type="button" data-q="Requiere condiciones y validez de la cédula electrónica y la notificación digital en el proceso."><svg class="ic-sm"><use href="#i-search"/></svg> Consultar ahora</button>
         </div>
       </article>
     </div>
@@ -573,7 +589,7 @@ body.js .rv.in{opacity:1;transform:none}
         <svg class="ic"><use href="#i-shield"/></svg>
         <div class="n">02</div>
         <h3>Contraste con corpus y fuentes</h3>
-        <p>El motor recorre el repositorio indexado y compara cada referencia con las fuentes oficiales vigentes.</p>
+        <p>El motor recorre el corpus autorizado y compara cada referencia con el estado de vigencia registrado.</p>
       </article>
       <article class="step rv">
         <svg class="ic"><use href="#i-file"/></svg>
@@ -590,14 +606,16 @@ body.js .rv.in{opacity:1;transform:none}
     <div class="close-inner">
       <span class="eyebrow rv"><svg class="ic-sm"><use href="#i-pin"/></svg> Asunción, Paraguay</span>
       <h2 class="rv">Empiece con su primera consulta jurídica</h2>
-      <p class="lead rv">Demostración visual del entorno: el procesamiento de consultas y el corpus se habilitan en la aplicación de origen. Los datos de contacto son ilustrativos.</p>
-      <div class="contact-rows rv">
-        <div class="crow"><svg class="ic"><use href="#i-phone"/></svg><span><b>Teléfono (demostración)</b><span>+595 21 000 0000</span></span></div>
-        <div class="crow"><svg class="ic"><use href="#i-mail"/></svg><span><b>Correo (demostración)</b><span>consulta@lexiapy.com</span></span></div>
-        <div class="crow"><svg class="ic"><use href="#i-pin"/></svg><span><b>Oficina · Asunción</b><span>Av. Aviadores del Chaco, zona corporativa</span></span></div>
-      </div>
+      <p class="lead rv">Envíe su consulta: se registra en el espacio de trabajo y queda disponible para el equipo. Si ya tiene cuenta, puede abrir la plataforma directamente.</p>
+      <form class="lead-form rv" id="leadForm">
+        <div class="lf"><label for="leadName">Nombre</label><input id="leadName" name="name" type="text" required maxlength="120" autocomplete="name"></div>
+        <div class="lf"><label for="leadEmail">Correo</label><input id="leadEmail" name="email" type="email" required maxlength="180" autocomplete="email"></div>
+        <div class="lf"><label for="leadPhone">Teléfono (opcional)</label><input id="leadPhone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+        <div class="lf full"><label for="leadMessage">Consulta</label><textarea id="leadMessage" name="message" required minlength="10" maxlength="2000"></textarea></div>
+        <div class="lf full"><button class="btn btn-gold" type="submit"><svg class="ic-sm"><use href="#i-mail"/></svg> Enviar consulta</button><span class="form-status" id="leadStatus" role="status"></span></div>
+      </form>
       <div class="close-actions rv">
-        <a class="btn btn-gold" href="#inicio"><svg class="ic-sm"><use href="#i-arrow"/></svg> Enviar consulta demostrativa</a>
+        <a class="btn btn-gold" href="/app#/consulta"><svg class="ic-sm"><use href="#i-arrow"/></svg> Abrir el espacio de trabajo</a>
         <a class="btn btn-ghost" href="#plataforma">Recorrer la plataforma</a>
       </div>
     </div>
@@ -611,20 +629,22 @@ body.js .rv.in{opacity:1;transform:none}
         <span class="seal"><svg class="ic"><use href="#i-scales"/></svg></span>
         <span><b>LEXIA AI Paraguay</b><small>Motor especializado en derecho paraguayo</small></span>
       </a>
-      <p class="foot-disc">Maqueta de demostración con fines visuales. Asistencia orientativa: no sustituye el asesoramiento profesional, ni el control directo de los textos oficiales vigentes. Las cifras, datos de contacto y expedientes mostrados son ilustrativos.</p>
+      <p class="foot-disc">Asistencia de trabajo para profesionales del derecho. No sustituye el asesoramiento profesional ni el control directo de los textos oficiales vigentes. Las citas se marcan como verificadas solo cuando la fuente está registrada en el corpus de la organización.</p>
     </div>
     <div class="foot-col">
-      <h4>Seguimiento</h4>
-      <div class="socials">
-        <a href="#" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
-        <a href="#" aria-label="Instagram"><svg class="ic"><use href="#i-instagram"/></svg></a>
-        <a href="#" aria-label="YouTube"><svg class="ic"><use href="#i-youtube"/></svg></a>
-      </div>
+      <h4>Plataforma</h4>
+      <ul class="foot-links">
+        <li><a href="/app#/consulta">Consulta jurídica</a></li>
+        <li><a href="/app#/agentes">Catálogo de 54 agentes</a></li>
+        <li><a href="/app#/fuentes">Corpus y fuentes</a></li>
+        <li><a href="/app#/plazos">Cálculo de plazos</a></li>
+        <li><a href="/app">Crear cuenta o ingresar</a></li>
+      </ul>
     </div>
   </div>
   <div class="foot-bottom">
-    <span>© 2026 LEXIA AI Paraguay · Maqueta premium de demostración</span>
-    <span>Fuentes de referencia: BACN · CSJ · Poder Judicial · Ministerio Público</span>
+    <span>© 2026 LEXIA AI Paraguay · Plataforma jurídica</span>
+    <span>Corpus verificable · 54 agentes · auditoría por ejecución</span>
   </div>
 </footer>
 
@@ -692,22 +712,64 @@ body.js .rv.in{opacity:1;transform:none}
     });
   });
 
-  /* ---------- Toast de demostración ---------- */
+  /* ---------- Avisos y navegación a la aplicación ---------- */
   var toast=document.getElementById('toast'),timer=null;
   function notify(msg){
+    if(!toast) return;
     toast.textContent=msg;
     toast.classList.add('show');
     clearTimeout(timer);
     timer=setTimeout(function(){toast.classList.remove('show');},2800);
   }
+
+  function openWorkspace(hash){
+    window.location.href='/app'+(hash||'#/panel');
+  }
+
   document.querySelectorAll('.consult-btn').forEach(function(b){
     b.addEventListener('click',function(){
-      notify('Vista previa de demostración: la consulta se procesa en la aplicación de origen.');
+      var q=b.dataset.q||'';
+      openWorkspace('#/consulta?q='+encodeURIComponent(q));
     });
   });
-  document.querySelectorAll('.btn-gold[href="#contacto"], .btn-gold[href="#consultas"]').forEach(function(b){
-    b.addEventListener('click',function(){ /* ancla nativa; sin acción simulada */ });
+
+  document.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click',function(){ openWorkspace(b.dataset.open); });
   });
+
+  /* ---------- Formulario de consulta (registro real) ---------- */
+  var leadForm=document.getElementById('leadForm');
+  if(leadForm){
+    leadForm.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var status=document.getElementById('leadStatus');
+      var button=leadForm.querySelector('button[type=submit]');
+      var payload={
+        name:leadForm.elements.name.value,
+        email:leadForm.elements.email.value,
+        phone:leadForm.elements.phone.value,
+        message:leadForm.elements.message.value
+      };
+      if(status) status.textContent='Enviando…';
+      if(button) button.disabled=true;
+      try{
+        var response=await fetch('/api/public/intake',{
+          method:'POST',
+          headers:{'content-type':'application/json','x-lexia-client':'app'},
+          body:JSON.stringify(payload)
+        });
+        var data=await response.json().catch(function(){return {};});
+        if(!response.ok) throw new Error((data.error&&data.error.message)||'No se pudo enviar la consulta.');
+        leadForm.reset();
+        if(status) status.textContent='Consulta recibida. El equipo la verá en el espacio de trabajo.';
+        notify('Consulta recibida.');
+      }catch(error){
+        if(status) status.textContent=error.message;
+      }finally{
+        if(button) button.disabled=false;
+      }
+    });
+  }
 
   /* ---------- Revelado al hacer scroll (aditivo; base visible sin JS) ---------- */
   var io=new IntersectionObserver(function(entries){
